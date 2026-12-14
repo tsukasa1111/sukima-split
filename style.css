@@ -1,0 +1,96 @@
+:root { --ink:#093e37; --gold:#ffcd52; --mint:#d5f4de; background:#f9f8ef; color:var(--ink); font:500 16px/1.65 "Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic",sans-serif; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { width:min(90vw,1050px); margin:0 auto; }
+header { padding:16px 0; }
+a { color:inherit; font-weight:700; text-decoration:none; font-size:14px; display:inline-block; padding:8px 0; }
+a:hover { text-decoration:underline; }
+h1,h2,h3,p { margin:0; }
+.intro, .row { display:flex; justify-content:space-between; align-items:center; }
+main { display:grid; grid-template-columns:1.05fr 1fr; gap:36px 6%; align-items:start; }
+.intro { grid-column:1/-1; border-bottom:2px solid; padding:0 0 26px; }
+.intro img { width:clamp(130px,17vw,186px); height:auto; }
+h1 { font-size:clamp(46px,6.6vw,78px); letter-spacing:-.055em; line-height:1.25; font-weight:900; }
+h2 { font-size:24px; }
+h3 { font-size:18px; }
+.intro p { font-size:clamp(16px,1.6vw,21px); font-weight:700; margin-top:8px; }
+.note { font-size:14px; }
+button,input,textarea { font:inherit; color:inherit; background:transparent; border:none; }
+button { padding:9px 14px; border-radius:9px; min-height:44px; font-weight:700; cursor:pointer; touch-action:manipulation; }
+button:active { transform:translateY(2px); }
+button:disabled { opacity:.6; cursor:default; }
+.link { font-size:14px; text-decoration:underline; text-underline-offset:4px; padding-inline:0; }
+:focus-visible { outline:3px solid #189a93; outline-offset:3px; }
+main > * { min-width:0; }
+#headers,.person { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px; align-items:center; gap:12px; }
+#headers { font-size:13px; margin-top:24px; color:#45665d; }
+.person { padding:10px 0; border-bottom:1px solid #093e3733; }
+.person > * { min-width:0; }
+.person input { min-width:0; width:100%; height:46px; font-size:16px; border:1px solid #093e3750; border-radius:7px; padding:6px 10px; background:white; }
+.amount { display:flex; align-items:center; gap:6px; }
+.amount input { text-align:right; font-variant-numeric:tabular-nums; }
+.amount button { flex:none; background:var(--mint); font-size:20px; padding:4px 10px; }
+.remove { font-size:20px; padding:4px; }
+#add { font-size:15px; padding-left:0; }
+#inputs > .row:last-of-type { margin-top:10px; }
+#error { font-size:14px; font-weight:700; color:#ac2313; }
+input[aria-invalid=true] { border-color:#ac2313; }
+.jump { display:none; }
+#summary { color:white; background:var(--ink); padding:32px; border-radius:10px 10px 0 0; position:relative; }
+#summary::after { content:""; position:absolute; top:calc(100% - 1px); left:0; right:0; height:12px; background:conic-gradient(from -45deg at 50% 100%,var(--ink) 90deg,transparent 90deg) left top / 24px 12px repeat-x; }
+#summary h2,#count { font-size:17px; font-weight:700; }
+.total { font-size:24px; line-height:1.3; margin:16px 0 8px; letter-spacing:-.02em; white-space:nowrap; color:var(--gold); }
+.total b { font-size:clamp(38px,4.4vw,60px); font-weight:700; }
+.total.long b { font-size:clamp(24px,2.6vw,38px); }
+#perperson { font-size:14px; color:var(--mint); }
+#summary h3 { margin-top:24px; border-top:1px dashed #ffffff88; padding-top:20px; }
+ul { list-style:none; margin:0 0 20px; padding:0; }
+li { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto; gap:9px; align-items:center; padding:10px 0; border-bottom:1px solid #ffffff30; }
+li span { overflow-wrap:anywhere; }
+li b { color:var(--gold); white-space:nowrap; }
+li:only-child.empty { display:block; font-size:14px; opacity:.85; border:none; }
+details { margin:12px 0; font-size:14px; }
+summary { padding:8px 0; cursor:pointer; }
+table { table-layout:fixed; width:100%; text-align:right; font-size:13px; }
+td { overflow-wrap:anywhere; }
+td:first-child,th:first-child { text-align:left; }
+#share { width:100%; color:var(--ink); background:var(--gold); font-size:17px; min-height:54px; }
+#status { font-size:14px; margin-top:8px; }
+#status:empty { display:none; }
+textarea { width:100%; color:var(--ink); background:white; margin-top:10px; font-size:16px; }
+footer { margin:40px 0 max(20px,env(safe-area-inset-bottom)); font-size:13px; color:#41635a; }
+@media(max-width:840px) {
+  body { width:min(90vw,510px); }
+  header { padding:7px 0 10px; }
+  header a { font-size:13px; }
+  main { display:block; }
+  .intro { padding-bottom:18px; margin-bottom:16px; }
+  .intro img { width:25%; }
+  h1 { font-size:clamp(30px,9.6vw,48px); }
+  h2 { font-size:20px; }
+  .intro p { margin-top:4px; font-size:clamp(12px,3.6vw,16px); }
+  .note { font-size:13px; }
+  #headers { margin-top:14px; font-size:12px; }
+  #headers,.person { gap:7px; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 32px; }
+  .person { padding:7px 0; }
+  .person input { padding-inline:6px; }
+  .amount { gap:4px; }
+  .amount button { font-size:18px; padding:6px 8px; }
+  #inputs { margin-bottom:18px; }
+  .jump { display:block; text-align:center; text-decoration:underline; text-underline-offset:4px; }
+  #summary { padding:20px; }
+  .total b { font-size:clamp(36px,11vw,52px); }
+  .total.long b { font-size:clamp(21px,7vw,34px); }
+  table { font-size:12px; }
+  table th:first-child { width:26%; }
+  li { font-size:14px; gap:6px; }
+}
+
+/* Keep the background full bleed. Only the top controls need the inset. */
+.safe-actions {
+  box-sizing: border-box;
+  flex: none;
+  padding-top: var(--sukima-top, env(safe-area-inset-top, 0px));
+  padding-left: var(--sukima-left, env(safe-area-inset-left, 0px));
+  padding-right: var(--sukima-right, env(safe-area-inset-right, 0px));
+}
